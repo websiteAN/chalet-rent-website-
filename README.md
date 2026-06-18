@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Peak Chalet Rentals
+
+A polished luxury chalet rental website built with Next.js, React, and TypeScript. The experience combines immersive mountain imagery, smooth motion, responsive layouts, chalet discovery, and booking-focused user flows.
+
+![Peak Chalet Rentals homepage](public/images/hero.png)
+
+## Features
+
+- Immersive, responsive landing page with animated content sections
+- Chalet listing and dynamic chalet detail pages
+- Booking search interface with date, guest, and chalet controls
+- Gallery, packages, about, and contact pages
+- Smooth scrolling, page transitions, reveal animations, and custom cursor effects
+- Reusable UI, layout, form, and animation components
+- SEO-ready metadata and Open Graph configuration
+- Zod schemas for booking and contact validation
+- Prisma schema prepared for PostgreSQL-backed chalets and bookings
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) with the App Router
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Framer Motion](https://motion.dev/)
+- [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling
+- [Lucide React](https://lucide.dev/) for interface icons
+- [Zod](https://zod.dev/) for validation
+- [Prisma](https://www.prisma.io/) with a PostgreSQL schema
+
+## Project Structure
+
+```text
+src/
+  app/          Pages, layouts, and API routes
+  components/   Reusable UI, forms, layouts, and homepage sections
+  data/         Chalet, amenity, gallery, package, and testimonial data
+  lib/          Metadata, constants, utilities, and validation schemas
+  types/        Shared TypeScript types
+prisma/         Database schema
+public/images/  Chalet and interior photography
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/websiteAN/chalet-rent-website-.git
+cd chalet-rent-website-
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The current website renders chalet content from local TypeScript data. A Prisma schema is included for a future PostgreSQL integration.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To enable Prisma-based persistence, create a `.env` file:
 
-## Learn More
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then generate the Prisma client and apply the schema using the Prisma workflow appropriate for your environment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Current Backend Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The booking and contact API routes are placeholders, and the visible forms currently demonstrate the interface without persisting submissions. Connect these routes to Prisma, email delivery, or another backend service before accepting real customer requests.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The project can be deployed on [Vercel](https://vercel.com/) or any platform that supports Next.js. For a production deployment:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import this GitHub repository.
+2. Use `npm run build` as the build command.
+3. Add `DATABASE_URL` only after database persistence is implemented.
+4. Configure the production domain in the site metadata constants.
+
+## License
+
+This project is currently provided without an open-source license. All rights are reserved by the repository owner.
